@@ -1,6 +1,6 @@
 # YogaVashishtam
 
-Beautiful mobile-friendly GitHub Pages site for Yoga Vāsiṣṭha, Vairāgya Prakaraṇa sargas 1–18: verse player/playlist, Devanagari by default, top language dropdown (Devanagari/Hindi/Telugu/Kannada/Gujarati/IAST), search, progress (localStorage), speed/seek, continue listening.
+Production site from approved mockup (Home/Journey/Sargas/Verses/Concepts/Chapters), mobile + desktop. GitHub Pages site for Yoga Vāsiṣṭha, Vairāgya Prakaraṇa sargas 1–18: verse player/playlist, Devanagari by default, top language dropdown (Devanagari/Hindi/Telugu/Kannada/Gujarati/IAST), search, progress (localStorage), speed/seek, continue listening.
 
 Live (after Pages enabled): https://1amongus.github.io/YogaVashishtam/
 
@@ -12,7 +12,7 @@ When generator batch lands: upload MP3s to that pattern (or edit `audioPath`/`au
 Note count: site data has 632 verses parsed from SanskritDocuments ITX (sarga counts 66,31,42,12,15,54,28,38,23,50,38,28,22,23,21,27,52,62). Generator shard reported 630 — reconcile IDs before flipping `audioReady` (likely invocation/unnumbered handling).
 
 ## Attribution
-Synthetic voice modelled on Sarath Oruganti's own recitation, generated with Vāgdhenu. Deeply grateful to Prof. Prathosh A P, IISc Bengaluru, for creating and openly sharing Vāgdhenu. No endorsement implied. Text: SanskritDocuments yogavAsiShTha18, personal study.
+Chanting generated with Vāgdhenu. Deeply grateful to Prof. Prathosh A P, IISc Bengaluru, for creating and openly sharing Vāgdhenu. No endorsement implied. Text: SanskritDocuments yogavAsiShTha18, personal study.
 
 ## Publish without Codespaces
 Option A (web upload): github.com/1amongus/YogaVashishtam → Add file → Upload files → drag index.html, data.json, config.js, README.md, .nojekyll → Commit. Settings → Pages → Deploy from branch `main` / root.
