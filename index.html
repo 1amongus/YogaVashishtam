@@ -1,6 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yoga Vāsiṣṭha — Vairāgya Prakaraṇa | Listen &amp; Chant</title>
 <meta name="description" content="Listen to Yoga Vasishtha Vairagya Prakarana sargas 1–18, verse by verse, in Devanagari, with Telugu, Hindi, Kannada and Gujarati scripts. Synthetic chant generated with Vāgdhenu.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FGZHV6BQZJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-FGZHV6BQZJ');
+</script>
 <meta property="og:title" content="Yoga Vāsiṣṭha — Listen & Chant"><meta property="og:description" content="Vairāgya Prakaraṇa, sargas 1–18. Verse-by-verse synthetic chant.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ॐ</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Sanskrit&family=Noto+Serif+Telugu:wght@400;600&family=Noto+Serif+Kannada:wght@400;600&family=Noto+Serif+Gujarati:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -72,6 +80,7 @@ a{color:var(--acc2)} .hidden{display:none!important}
 const $=s=>document.querySelector(s);let D,cur=-1,filterSarga=0;
 const heard=JSON.parse(localStorage.getItem('yv-heard')||'{}');
 const pad=(n,l)=>String(n).padStart(l,'0');
+function track(name,params){try{if(window.gtag)gtag('event',name,params||{})}catch(e){}}
 function audioUrl(v){const c=window.YV_CONFIG;return c.audioBase+c.audioPath.replaceAll('{SS}',pad(v.sarga,2)).replaceAll('{VVV}',pad(v.verse,3))}
 function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
 function renderSargas(){$('#sargas').innerHTML=D.sargas.map(s=>`<button class="sarga" data-s="${s.n}"><b>Sarga ${s.n}</b><span>${esc(s.title)}</span><span>${s.count} verses</span></button>`).join('')+
@@ -86,7 +95,7 @@ ${(v.speakers&&v.speakers[mode])?`<div class="speaker script-${mode}">${esc(v.sp
 <div class="verse-text script-${mode}" lang="${{devanagari:'sa',hindi:'hi',telugu:'te',kannada:'kn',gujarati:'gu',iast:'sa-Latn'}[mode]}">${esc(v[mode]||v.devanagari)}</div></article>`}).join('')||'<p>No verses match.</p>';
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>play(+b.dataset.i));updateProgress()}
 function updateProgress(){const n=Object.keys(heard).length;$('#bar').style.width=(100*n/D.verses.length)+'%';$('#progText').textContent=`${n} of ${D.verses.length} verses heard · progress saved on this device`}
-function play(i){cur=i;const v=D.verses[i],a=$('#audio');a.src=audioUrl(v);a.playbackRate=+$('#speed').value;
+function play(i){cur=i;const v=D.verses[i],a=$('#audio');track('play_verse',{sarga:v.sarga,verse:v.verse,verse_id:v.id,script:$('#script').value});a.src=audioUrl(v);a.playbackRate=+$('#speed').value;
 $('#now').textContent=`${v.sarga}.${v.verse} · Sarga ${v.sarga}`;localStorage.setItem('yv-last',v.id);
 a.play().then(()=>{$('#toggle').textContent='⏸'}).catch(()=>{$('#now').textContent=`${v.sarga}.${v.verse} · audio coming soon`;$('#toggle').textContent='▶'});render()}
 $('#toggle').onclick=()=>{const a=$('#audio');if(cur<0)return play(0);a.paused?a.play():a.pause();$('#toggle').textContent=a.paused?'▶':'⏸'};
@@ -95,7 +104,8 @@ $('#speed').onchange=e=>$('#audio').playbackRate=+e.target.value;
 $('#audio').ontimeupdate=e=>{const a=e.target;if(a.duration)$('#seek').value=100*a.currentTime/a.duration};
 $('#seek').oninput=e=>{const a=$('#audio');if(a.duration)a.currentTime=a.duration*e.target.value/100};
 $('#audio').onended=()=>{heard[D.verses[cur].id]=1;localStorage.setItem('yv-heard',JSON.stringify(heard));if(cur+1<D.verses.length)play(cur+1);else render()};
-$('#q').oninput=render;$('#script').onchange=e=>{localStorage.setItem('yv-script',e.target.value);render()};
+let searchTimer;$('#q').oninput=e=>{render();clearTimeout(searchTimer);const q=e.target.value.trim();if(q)searchTimer=setTimeout(()=>track('search',{search_term:q,results:visible().length}),800)};
+$('#script').onchange=e=>{localStorage.setItem('yv-script',e.target.value);track('script_change',{script:e.target.value});render()};
 const savedScript=localStorage.getItem('yv-script');if(savedScript&&document.querySelector(`#script option[value="${savedScript}"]`))$('#script').value=savedScript;
 $('#resume').onclick=()=>{const id=localStorage.getItem('yv-last');const i=D.verses.findIndex(v=>v.id===id);play(i<0?0:i)};
 fetch('data.json').then(r=>r.json()).then(d=>{D=d;renderSargas();render();
