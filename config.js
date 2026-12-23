@@ -1,7 +1,7 @@
 window.YV_CONFIG={
- // GCP generator output. Change prefix/ext when batch lands; no code change needed.
- audioBase:"https://storage.googleapis.com/bhagvad-gita-learning-vagdhenu/",
- audioPath:"yoga/sarath/sarga{SS}/yv{SS}-{VVV}.mp3",
- audioReady:false, // set true after GCS upload + CORS/public read verified
- siteUrl:"https://1amongus.github.io/YogaVashishtam/"
+// Yoga chant go-live 2026-12-23: 631 MP3s under yoga/default (see audio_map.json). Colophon 1.66 has no audio.
+audioBase:"https://storage.googleapis.com/bhagvad-gita-learning-vagdhenu/",
+audioPath:"yoga/default/sarga{SS}/yv{SS}-{VVV}.mp3",
+audioReady:true,
+siteUrl:"https://1amongus.github.io/YogaVashishtam/"
 };
